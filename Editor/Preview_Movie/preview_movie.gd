@@ -95,7 +95,8 @@ func do_render () -> void:
 	var perspective := slice.render.perspective
 	if perspective == Render_Info.PERSPECTIVE.PORTRAIT:
 		var layers := slice.render.movie.preview_layers
-		var portrait := Portrait.new(slice, layers)
+		const use_distance_noise := true
+		var portrait := Portrait.new(slice, layers, use_distance_noise)
 		portrait_paint.paint(portrait, params)
 		result = portrait_paint.result
 	if perspective == Render_Info.PERSPECTIVE.BIRD:

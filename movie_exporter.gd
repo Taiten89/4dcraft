@@ -107,7 +107,8 @@ extends Movie_Exporter:
 
 	func start_portrait () -> void:
 		var info := slice.render.movie
-		var portrait := Portrait.new(slice, info.layers)
+		const use_distance_noise := true
+		var portrait := Portrait.new(slice, info.layers, use_distance_noise)
 		paint.start(portrait, info)
 
 	func complete_portrait () -> void:
