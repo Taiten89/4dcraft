@@ -1,6 +1,5 @@
 layout(set = 0, binding = 0, std430) restrict readonly buffer Uniform_Struct
 {
-    int subsampling_step;
     vec4 render_x;
     vec4 render_y;
     vec4 render_z_pl;  // per layer
@@ -9,7 +8,6 @@ layout(set = 0, binding = 0, std430) restrict readonly buffer Uniform_Struct
 }
 uniform_struct;
 
-#define subsampling_step (uniform_struct.subsampling_step)
 #define max_n (uniform_struct.max_n)
 #define mid_position (uniform_struct.position)
 #define render_x (uniform_struct.render_x)

@@ -574,16 +574,6 @@ metadata/_tab_name = "View Settings"
 layout_mode = 2
 columns = 2
 
-[node name="Subsampling_Label" type="Label" parent="View_Settings/Column0" unique_id=1105503676]
-layout_mode = 2
-text = "Subsampling"
-
-[node name="Subsampling" type="SpinBox" parent="View_Settings/Column0" unique_id=1511376952]
-layout_mode = 2
-min_value = 1.0
-max_value = 16.0
-value = 1.0
-
 [node name="Workgroup_Label" type="Label" parent="View_Settings/Column0" unique_id=425050897]
 layout_mode = 2
 text = "Workgroup local size"

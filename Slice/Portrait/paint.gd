@@ -49,11 +49,6 @@ func step () -> void:
 	i += 1
 
 
-func interpolate () -> void:
-	slice_paint.interpolate()
-	result = slice_paint.result
-
-
 func modified_slice (orig_slice: Slice) -> Slice:
 	var slice := orig_slice.copy()
 	var orig_column1 = Vector4(orig_slice.base.columns[1])

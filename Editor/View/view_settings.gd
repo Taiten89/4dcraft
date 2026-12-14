@@ -5,7 +5,6 @@ const ORIENTATION_VIEWER := 0
 const ORIENTATION_CENTER := 1
 
 @onready var view: View = $/root/Editor/Main/View
-@onready var subsampling: SpinBox = find_child("Subsampling")
 @onready var workgroup_w: SpinBox = find_child("Workgroup_W")
 @onready var workgroup_h: SpinBox = find_child("Workgroup_H")
 @onready var orientation: OptionButton = find_child("Orientation")
@@ -33,8 +32,6 @@ func _on_visibility_changed () -> void:
 
 func push_to_view () -> void:
 	var vparams := view.params
-	vparams.subsampling = int(subsampling.value)
-	vparams.subsampling_step = 0
 	vparams.workgroup_w = int(workgroup_w.value)
 	vparams.workgroup_h = int(workgroup_h.value)
 
@@ -50,8 +47,6 @@ func push_to_view () -> void:
 	bg_c_b.y = bg_c_bg_sb.value / 15
 	bg_c_b.z = bg_c_bb_sb.value / 15
 	bg_t = bg_t_sb.value
-
-	view.render_complete = false
 
 
 func _on_workgroup_w_changed(value: float) -> void:

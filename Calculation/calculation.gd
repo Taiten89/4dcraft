@@ -23,17 +23,12 @@ class Params:
 	var h: int
 	var d := 1
 	var render_z_pl := Vector4()
-	var subsampling := 1
-	var subsampling_step := 0
 	var workgroup_w: int
 	var workgroup_h: int
 
 	func bytes_for_uniform_struct (slice: Slice) -> PackedByteArray:
-		var own_bytes := PackedByteArray()
-		own_bytes += PackedInt32Array([subsampling_step,0,0,0]).to_byte_array()
-
 		var aspect_ratio := float(w) / float(h)
-		return own_bytes + slice.bytes_for_uniforms(aspect_ratio, render_z_pl)
+		return slice.bytes_for_uniforms(aspect_ratio, render_z_pl)
 
 	func copy () -> Params:
 		var params := Params.new()
@@ -41,8 +36,6 @@ class Params:
 		params.h = h
 		params.d = d
 		params.render_z_pl = Vector4(render_z_pl)
-		params.subsampling = subsampling
-		params.subsampling_step = subsampling_step
 		params.workgroup_w = workgroup_w
 		params.workgroup_h = workgroup_h
 		return params
@@ -120,12 +113,10 @@ func recompile_if_needed (new_slice: Slice, new_params: Params) -> void:
 	var d := P or \
 		[new_params.w,new_params.h,new_params.d] != [params.w,params.h,params.d]
 	var e := P or \
-		new_params.subsampling != params.subsampling
-	var f := P or \
 		[new_params.workgroup_w, new_params.workgroup_h] != \
 		[params.workgroup_w, params.workgroup_h]
 
-	if not (a or b or c or d or e or f):
+	if not (a or b or c or d or e):
 		slice = new_slice.copy()
 		params = new_params.copy()
 		return
@@ -183,7 +174,6 @@ func make_defines () -> String:
 
 	code += '#define W ' + str(params.w) + '\n'
 	code += '#define H ' + str(params.h) + '\n'
-	code += '#define SUBSAMPLING ' + str(params.subsampling) + '\n\n'
 
 	code += '#define LOCAL_SIZE_X ' + str(params.workgroup_w) + '\n'
 	code += '#define LOCAL_SIZE_Y ' + str(params.workgroup_h) + '\n\n'

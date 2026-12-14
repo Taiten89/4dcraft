@@ -11,7 +11,6 @@ Uniform_Struct
     int W, H;
     bool clear;
     float alpha;
-    int subsampling, subsampling_step;
 }
 uniform_struct;
 #define max_n uniform_struct.max_n
@@ -20,8 +19,6 @@ uniform_struct;
 #define H uniform_struct.H
 #define clear uniform_struct.clear
 #define alpha uniform_struct.alpha
-#define subsampling uniform_struct.subsampling
-#define subsampling_step uniform_struct.subsampling_step
 
 layout (r32f, set = 0, binding = 1) uniform image2D data;
 layout (rgba8, set = 0, binding = 2) uniform image2D palette;
@@ -77,12 +74,6 @@ void main ()
     XY = ivec2(X, Y);
 
     if(X >= W || Y >= H)
-        return;
-
-    int X_mod = X % subsampling;
-    int Y_mod = Y % subsampling;
-    int XY_as_step = X_mod + Y_mod*subsampling;
-    if (XY_as_step != subsampling_step)
         return;
 
     vec4 img_c = color_over_color(fractal_c(), background_c());

@@ -3,7 +3,6 @@ extends RefCounted
 
 var calculation: Calculation
 var params: Calculation.Params
-var interpolation := Slice_Paint_Interpolate.new()
 var alpha := 1.0
 var result: Texture2DRD
 
@@ -50,11 +49,6 @@ func paint_func
 	result = img_rds[img_targ]
 	img_back = img_targ
 	img_targ = (img_back+1) % IMG_N
-
-
-func interpolate () -> void:
-	interpolation.interpolate(params, result)
-	result = interpolation.target
 
 
 func reinit_if_needed (new_params: Calculation.Params) -> void:
@@ -156,15 +150,12 @@ func bytes_for_uniform_struct (slice: Slice, clear: bool) -> PackedByteArray:
 	var palette_size := slice.palette.items.size()
 	var w := params.w
 	var h := params.h
-	var subsampling := params.subsampling
-	var subsampling_step := params.subsampling_step
 
 	var bytes := PackedInt32Array([slice.max_n]).to_byte_array()
 	bytes += PackedInt32Array([palette_size]).to_byte_array()
 	bytes += PackedInt32Array([w, h]).to_byte_array()
 	bytes += PackedInt32Array([int(clear)]).to_byte_array()
 	bytes += PackedFloat32Array([alpha]).to_byte_array()
-	bytes += PackedInt32Array([subsampling, subsampling_step]).to_byte_array()
 	return bytes
 
 

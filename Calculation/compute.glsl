@@ -43,11 +43,6 @@ void main ()
     if(X >= W || Y >= H)
         return;
 
-    if (X % SUBSAMPLING != subsampling_step % SUBSAMPLING)
-        return;
-    if (Y % SUBSAMPLING != subsampling_step / SUBSAMPLING)
-        return;
-
     make_position(X, Y, Z);
     int n = compute();
     ivec2 img_pos = ivec2(X + Z*W, Y);
