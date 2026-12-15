@@ -20,6 +20,7 @@ extends HBoxContainer
 @onready var movie_stop: SpinBox = $Movie.find_child("Stop")
 @onready var movie_images: SpinBox = $Movie.find_child("Images")
 @onready var movie_preview_images: SpinBox = $Movie.find_child("Preview_Images")
+@onready var movie_interpolate: SpinBox = $Movie.find_child("Interpolate")
 @onready var movie_fps: SpinBox = $Movie.find_child("FPS")
 @onready var movie_cc_enabled: CheckBox = $Movie_CC.find_child("Enabled")
 @onready var movie_cc_fineness: SpinBox = $Movie_CC.find_child("Fineness")
@@ -63,6 +64,7 @@ func update_from_main () -> void:
 	movie_images.set_value_no_signal(movie.images)
 	movie_preview_images.set_value_no_signal(movie.preview_images)
 	movie_fps.set_value_no_signal(movie.fps)
+	movie_interpolate.set_value_no_signal(movie.interpolate)
 	movie_cc_enabled.set_pressed_no_signal(movie.cc_enabled)
 	movie_cc_fineness.set_value_no_signal(movie.cc_params.fineness)
 	movie_cc_angle_div.set_value_no_signal(movie.cc_params.angle_div)
@@ -94,11 +96,13 @@ func push_to_main () -> void:
 	movie_h.apply()
 	movie_layers.apply()
 	movie_preview_layers.apply()
+	movie_interpolate.apply()
 	movie_start.apply()
 	movie_stop.apply()
 	movie_images.apply()
 	movie_preview_images.apply()
 	movie_fps.apply()
+	movie_interpolate.apply()
 	movie_cc_fineness.apply()
 	movie_cc_angle_div.apply()
 	movie_cc_time_div.apply()
@@ -113,6 +117,7 @@ func push_to_main () -> void:
 	movie.images = int(movie_images.value)
 	movie.preview_images = int(movie_preview_images.value)
 	movie.fps = movie_fps.value
+	movie.interpolate = int(movie_interpolate.value)
 	movie.cc_enabled = movie_cc_enabled.button_pressed
 	movie.cc_params.fineness = movie_cc_fineness.value
 	movie.cc_params.angle_div = int(movie_cc_angle_div.value)

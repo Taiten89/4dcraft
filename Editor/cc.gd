@@ -32,14 +32,14 @@ func _process (delta: float) -> void:
 
 	var full_delta := retained_process_delta + delta
 	var info := slice.render.movie
-	var time_per_frame := 1.0 / info.fps
+	var time_per_frame := 1.0 / info.fps / info.interpolate
 	var n_frames: int = floor(full_delta / time_per_frame)
 	retained_process_delta = full_delta - n_frames * time_per_frame
 
 	var timeout_msec := Time.get_ticks_msec() + FTIME_LIMIT_MSEC
 	for frame_i in range(n_frames):
-		const always_cc = true
-		slice.modify_for_1_image(always_cc)
+		const always_cc := true
+		slice.modify_for_1_step(always_cc)
 		if Time.get_ticks_msec() > timeout_msec:
 			break
 

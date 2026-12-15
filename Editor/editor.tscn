@@ -451,6 +451,16 @@ min_value = 1.0
 max_value = 100000.0
 value = 1.0
 
+[node name="Interpolate_Label" type="Label" parent="Main/Render/Movie" unique_id=1654020563]
+layout_mode = 2
+text = "Interp. images"
+
+[node name="Interpolate" type="SpinBox" parent="Main/Render/Movie" unique_id=1537973343]
+layout_mode = 2
+min_value = 1.0
+max_value = 9999.0
+value = 1.0
+
 [node name="FPS_Label" type="Label" parent="Main/Render/Movie" unique_id=110144621]
 layout_mode = 2
 text = "FPS"

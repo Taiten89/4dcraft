@@ -90,6 +90,7 @@ extends Portrait_Info:
 	var images := 10_000
 	var preview_images := 1_000
 	var fps := 60.0
+	var interpolate := 1
 	var cc_enabled := false
 	var cc_params := Find_Time_Params.Params.new_for_cc()
 
@@ -108,6 +109,7 @@ extends Portrait_Info:
 		images = info.images
 		preview_images = info.preview_images
 		fps = info.fps
+		interpolate = info.interpolate
 		cc_enabled = info.cc_enabled
 		cc_params = info.cc_params.copy()
 
@@ -118,6 +120,7 @@ extends Portrait_Info:
 		v['images'] = images
 		v['preview_images'] = preview_images
 		v['fps'] = fps
+		v['interpolate'] = interpolate
 		v['cc_enabled'] = cc_enabled
 		v['cc_params'] = cc_params.variant_for_storage()
 		return v
@@ -129,6 +132,7 @@ extends Portrait_Info:
 		images = v['images']
 		preview_images = v['preview_images']
 		fps = v['fps']
+		interpolate = v['interpolate'] if 'interpolate' in v else 1
 		cc_enabled = v['cc_enabled'] if 'cc_enabled' in v else false
 		cc_params = Find_Time_Params.Params.new_for_cc()
 		if 'cc_params' in v:

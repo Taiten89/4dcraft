@@ -94,15 +94,16 @@ func zoom (mouse_x: float, mouse_y: float, amount: float) -> void:
 	position.translate_inplace(translation)
 
 
-func modify_for_1_image (always_cc := false) -> void:
-	translate_for_1_image()
+func modify_for_1_step (always_cc := false) -> void:
+	translate_for_1_step()
 	if always_cc or render.movie.cc_enabled:
 		correct_continuously_for_1_image()
 
 
-func translate_for_1_image () -> void:
-	var full_time_span := render.movie.stop - render.movie.start
-	var time_factor := full_time_span / render.movie.images
+func translate_for_1_step () -> void:
+	var info := render.movie
+	var full_time_span := info.stop - info.start
+	var time_factor := full_time_span / info.images / info.interpolate
 	var time_translation := time_factor * base.column(3)
 	position.translate_inplace(time_translation)
 
