@@ -152,6 +152,6 @@ extends Movie_Exporter:
 
 	func start_portrait () -> void:
 		var info := slice.render.movie
-		const use_distance_noise := true
-		var portrait := Portrait.new(slice, info.layers, use_distance_noise)
+		var distance_noise := float(interp_i) / float(info.interpolate)
+		var portrait := Portrait.new(slice, info.layers, distance_noise)
 		paint.start(portrait, info)

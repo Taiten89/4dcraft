@@ -8,7 +8,7 @@ var slices: Array[Slice] = []
 var distances: Array[float] = []
 
 
-func _init (mid: Slice, n: int, use_distance_noise := false) -> void:
+func _init (mid: Slice, n: int, distance_noise := 0.0) -> void:
 	slices.resize(n)
 	distances.resize(n)
 
@@ -16,11 +16,9 @@ func _init (mid: Slice, n: int, use_distance_noise := false) -> void:
 		var distance := fore_margin + fore_range/2
 		slices[0] = make_slice(mid, distance)
 		return
- 
+
 	for i in range(n):
-		var i_: float = i
-		if use_distance_noise:
-			i_ += randf()
+		var i_ := i + distance_noise
 		var i_n := i_ / float(n-1)
 		var mapped_i := fore_range * i_n**3
 		var distance := fore_margin + fore_range - mapped_i

@@ -5,6 +5,7 @@ const FTIME_LIMIT_MSEC := 100.0
 var playing := false
 var initted := false
 var retained_process_delta := 0.0
+var interpolate_i: int
 var slice := Slice.new()
 var params := Calculation.Params.new()
 
@@ -57,8 +58,8 @@ func paint () -> void:
 	var perspective := slice.render.perspective
 	if perspective == Render_Info.PERSPECTIVE.PORTRAIT:
 		var layers := slice.render.movie.preview_layers
-		const use_distance_noise := true
-		var portrait := Portrait.new(slice, layers, use_distance_noise)
+		var distance_noise := update_interpolate_i_returning_dn()
+		var portrait := Portrait.new(slice, layers, distance_noise)
 		portrait_paint.paint(portrait, params)
 		result = portrait_paint.result
 	if perspective == Render_Info.PERSPECTIVE.BIRD:
@@ -76,6 +77,15 @@ func _on_visibility_changed () -> void:
 
 func update_play_button_text () -> void:
 	play_button.text = "Pause" if playing else "Play"
+
+
+func update_interpolate_i_returning_dn () -> float:
+	var info := slice.render.movie
+	var distance_noise := float(interpolate_i) / info.interpolate
+	interpolate_i += 1
+	if interpolate_i >= info.interpolate:
+		interpolate_i = 0
+	return distance_noise
 
 
 func _on_from_main_pressed () -> void:

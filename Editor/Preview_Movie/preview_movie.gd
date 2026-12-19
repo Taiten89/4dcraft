@@ -8,6 +8,7 @@ var state: STATES
 var start_time: float
 var playing_time_span: float
 var rel_time: float
+var interpolate_i: int
 var original_slice: Slice
 var slice: Slice
 var params := Calculation.Params.new()
@@ -42,6 +43,7 @@ func setup () -> void:
 	slice = editor.slice.copy()
 	var info := slice.render.movie
 	playing_time_span = info.preview_images / info.fps
+	interpolate_i = 0
 
 
 func render_if_needed () -> void:
@@ -95,11 +97,19 @@ func do_render () -> void:
 	var perspective := slice.render.perspective
 	if perspective == Render_Info.PERSPECTIVE.PORTRAIT:
 		var layers := slice.render.movie.preview_layers
-		const use_distance_noise := true
-		var portrait := Portrait.new(slice, layers, use_distance_noise)
+		var distance_noise := update_interpolate_i_returning_dn()
+		var portrait := Portrait.new(slice, layers, distance_noise)
 		portrait_paint.paint(portrait, params)
 		result = portrait_paint.result
 	if perspective == Render_Info.PERSPECTIVE.BIRD:
 		bird_paint.paint(slice, params)
 		result = bird_paint.result
 	material.set_shader_parameter(&"fractal_img", result)
+
+func update_interpolate_i_returning_dn () -> float:
+	var info := slice.render.movie
+	var distance_noise := float(interpolate_i) / info.interpolate
+	interpolate_i += 1
+	if interpolate_i >= info.interpolate:
+		interpolate_i = 0
+	return distance_noise
