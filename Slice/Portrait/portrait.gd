@@ -20,8 +20,10 @@ func _init (mid: Slice, n: int, distance_noise := 0.0) -> void:
 	for i in range(n):
 		var i_ := i + distance_noise
 		var i_n := i_ / float(n-1)
-		var mapped_i := fore_range * i_n**3
-		var distance := fore_margin + fore_range - mapped_i
+		var fr_in := fore_range * i_n
+		var linear_distance := max_distance - fr_in
+		var relative_ld := linear_distance / max_distance
+		var distance := relative_ld**3 * max_distance
 		slices[i] = make_slice(mid, distance)
 		distances[i] = distance
 
